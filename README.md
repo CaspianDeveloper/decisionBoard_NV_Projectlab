@@ -27,6 +27,10 @@ rejected with an inline error
 - **Responsive:** 375px mobile (collapsible "My Decisions" menu) and 1280px desktop (sidebar layout)
 - **Accessbility:** form labels, `role="radiogroup"` / `role="radio"` with `aria-checked` , 
 `aria-current` on the active decision `role="alert"` for errors
+- **Rename a decision:** inline edit with validation (Enter to save, Esc to cancel)
+- **Dark mode:** toggle in the header, remembers your choice, follows the system theme by
+default, no white flash on load
+- **Animations:** fade-in for decisions, options and results; respects `prefers-reduced-motion`
 
 ## Tech Stack
 - React + Vite 
