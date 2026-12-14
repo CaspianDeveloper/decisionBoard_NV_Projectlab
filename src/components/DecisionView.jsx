@@ -114,7 +114,7 @@ function DecisionView({ decision, otherTitles, onDelete, onAddOption, onRemoveOp
                 {hint && <p className="text-xs text-slate-500">{hint}</p>}
             </div>
             
-            <ResultBanner winners={winners} />
+            <ResultBanner key={winners.map((w) => w.id).join("-")} winners={winners}/>
         </section>
     )
 };
