@@ -5,7 +5,7 @@ function SideBar({ id, isOpen, decisions, activeId, onSelect, onCreate }) {
     const isVisible = isOpen || decisions.length === 0
 
     return (
-        <aside id={id} className={`${isVisible ? 'block' : 'hidden'} w-full shrink-0 md:block md:w-72`}>
+        <aside id={id} className={`${isVisible ? 'block' : 'hidden'} animate-fade-in w-full shrink-0 md:block md:w-72`}>
             <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm 
             dark:border-slate-800 dark:bg-slate-900">
                 <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-500">

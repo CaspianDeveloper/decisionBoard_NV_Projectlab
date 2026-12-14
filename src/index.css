@@ -1,3 +1,24 @@
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
+
+.dark {
+    color-scheme: dark; /* srollbar və input-lar qaranlıq olsun */
+}
+
+@theme {
+    --animate-fade-in: fade-in 0.25s ease-out;
+
+    @keyframes fade-in {
+        from { opacity: 0; transform: translateY(4px); }
+        to { opacity: 1; tranform: translateX(0) }
+    }
+}
+
+/* Hərəkətə həssas istifadəçilər üçün animasiyanı söndür (a11y) */
+@media (prefers-reduced-motion: reduce ) {
+    *, ::before, ::after {
+        animation-duration: 0.001ms !important;
+        transition-duration: 0.001ms !important;
+    }
+}

@@ -4,10 +4,11 @@ import { getStats } from "../utils/stats";
 import InlineForm from "./InlineForm";
 import OptionItem from "./OptionItem";
 import ResultBanner from "./ResultBanner";
+import EditableTitle from "./EditableTitle";
 
 const MIN_OPTIONS = 2;
 
-function DecisionView({ decision, onDelete, onAddOption, onRemoveOption , onChoose}) {
+function DecisionView({ decision, otherTitles, onDelete, onAddOption, onRemoveOption , onChoose, onRename}) {
     // pending: istifadəçinin seçdiyi, amma hələ "Choose" ilə təsdiqlənmədiyi option
     const [pending, setPending] = useState(null);
 
@@ -46,11 +47,15 @@ function DecisionView({ decision, onDelete, onAddOption, onRemoveOption , onChoo
 
 
     return (
-        <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm md:p-6
+        <section className="animate-fade-in rounded-2xl border border-slate-200 bg-white p-4 shadow-sm md:p-6
         dark:border-slate-800 dark:bg-slate-900">
             <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                    <h2 className="break-words text-xl font-bold md:text-2xl">{decision.title}</h2>
+                    <EditableTitle 
+                        title={decision.title}
+                        existing={otherTitles}
+                        onSave={(title) => onRename(decision.id, title)}
+                    />
                     <p className="mt-1 text-sm text-slate-500">
                         {decision.options.length} {decision.options.length === 1 ? "option" : "options"} · {' '}
                         {lastChoice ? `last choice: ${lastChoice.label}` : "no choice yet"}

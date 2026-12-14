@@ -1,7 +1,7 @@
 function ResultBanner({ winners }) {
     if (winners.length === 0) {
         return (
-            <p className="mt-6 rounded-lg bg-slate-100 p-4 text-sm text-slate-600 dark:bg-slate-800
+            <p className="animate-fade-in mt-6 rounded-lg bg-slate-100 p-4 text-sm text-slate-600 dark:bg-slate-800
             dark:text-slate-300">
                 Make a choice to see the result.
             </p>
@@ -13,7 +13,7 @@ function ResultBanner({ winners }) {
     return (
         <div 
             role="status"
-            className={`mt-6 rounded-lg p-4 font-semibold ${
+            className={`animate-fade-in mt-6 rounded-lg p-4 font-semibold ${
                     isTie
                     ? "bg-amber-50 text-amber-800 dark:bg-amber-950 dark:text-amber-200"
                     : "bg-green-50 text-green-800 dark:bg-green-950 dark:text-green-200"

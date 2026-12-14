@@ -1,7 +1,7 @@
 function OptionItem({ option, isSelected, isWinner, onSelect, onRemove }) {
     return (
         <div
-            className={`relative flex items-center overflow-hidden rounded-lg border transition ${
+            className={`animate-fade-in relative flex items-center overflow-hidden rounded-lg border transition ${
                     isSelected 
                     ? "border-blue-500 ring-2 ring-blue-200 dark:ring-blue-900"
                     : "border-slate-200 dark:border-slate-700" 
